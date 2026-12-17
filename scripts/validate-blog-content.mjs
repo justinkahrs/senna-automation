@@ -452,10 +452,15 @@ export function validateGeneratedArticle(article, corpus = []) {
     !Number.isNaN(publishedAt.getTime()) &&
     !Number.isNaN(researchCheckedAt.getTime())
   ) {
+    // The public date is a Detroit calendar day. A late-evening check
+    // already has tomorrow's UTC date, even though it precedes publication.
+    const checkedDay = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/Detroit", year: "numeric", month: "2-digit", day: "2-digit",
+    }).format(researchCheckedAt);
     const evidenceAgeDays =
-      (publishedAt.getTime() - researchCheckedAt.getTime()) /
+      (publishedAt.getTime() - Date.parse(checkedDay + "T00:00:00Z")) /
       (24 * 60 * 60 * 1000);
-    if (evidenceAgeDays < -1 || evidenceAgeDays > 90) {
+    if (!Number.isFinite(evidenceAgeDays) || evidenceAgeDays < 0 || evidenceAgeDays > 90) {
       errors.push(
         `${filename}: research must be checked no more than 90 days before publication.`,
       );
