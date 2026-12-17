@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "@/compat/next/image";
 import Script from "@/compat/next/script";
 import type { RouteMetadata } from "@/utils/metadata";
 import RequestFormButton from "@/components/RequestFormButton";
+import Newsletter from "@/components/home/Newsletter";
 import SennaAdvantageVideo from "@/components/home/SennaAdvantageVideo";
 import TestimonialsCarousel from "@/components/home/TestimonialsCarousel";
 import type { BlogPostPreview } from "@/types/blog";
@@ -629,6 +630,7 @@ export default function Home({
           </Box>
         </Box>
       )}
+      <Newsletter />
       <Box
         component="section"
         sx={{
