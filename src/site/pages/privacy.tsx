@@ -57,6 +57,13 @@ export default function Privacy() {
               you purchase, register, or contact us.
             </li>
             <li>
+              <strong>Newsletter</strong> — When you subscribe, we record your email
+              address, the signup form and the time of your request. We use Mautic
+              to manage the monthly guide and your email preferences. We keep a
+              temporary coded request identifier to limit abuse. Each issue includes
+              an unsubscribe link. We retain opt-out records to honor your choice.
+            </li>
+            <li>
               <strong>Support &amp; Feedback:</strong> Any content you provide
               when you submit a support request, bug report, or feedback form.
             </li>
